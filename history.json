@@ -1,0 +1,90 @@
+{
+ "source": "Reserve Bank of India, Handbook of Statistics on Indian Economy, Table 35 (published 31 Jul 2026)",
+ "unit": "Rs per 10 grams, Mumbai, financial-year average",
+ "data": [
+  {
+   "year": "2005-06",
+   "price": 6900.56
+  },
+  {
+   "year": "2006-07",
+   "price": 9240.32
+  },
+  {
+   "year": "2007-08",
+   "price": 9995.62
+  },
+  {
+   "year": "2008-09",
+   "price": 12889.74
+  },
+  {
+   "year": "2009-10",
+   "price": 15756.09
+  },
+  {
+   "year": "2010-11",
+   "price": 19227.08
+  },
+  {
+   "year": "2011-12",
+   "price": 25722.42
+  },
+  {
+   "year": "2012-13",
+   "price": 30163.93
+  },
+  {
+   "year": "2013-14",
+   "price": 29190.39
+  },
+  {
+   "year": "2014-15",
+   "price": 27414.55
+  },
+  {
+   "year": "2015-16",
+   "price": 26534.26
+  },
+  {
+   "year": "2016-17",
+   "price": 29665.28
+  },
+  {
+   "year": "2017-18",
+   "price": 29300.08
+  },
+  {
+   "year": "2018-19",
+   "price": 31193.41
+  },
+  {
+   "year": "2019-20",
+   "price": 37017.91
+  },
+  {
+   "year": "2020-21",
+   "price": 48723.22
+  },
+  {
+   "year": "2021-22",
+   "price": 47999.25
+  },
+  {
+   "year": "2022-23",
+   "price": 52730.77
+  },
+  {
+   "year": "2023-24",
+   "price": 60623.95
+  },
+  {
+   "year": "2024-25",
+   "price": 75841.87
+  },
+  {
+   "year": "2025-26",
+   "price": 118420.9
+  }
+ ]
+}

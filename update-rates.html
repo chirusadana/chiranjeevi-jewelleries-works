@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Update rates (shop use)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#2A1A1E;line-height:1.5}
+label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{padding:10px;width:100%;font-size:16px;box-sizing:border-box;font-family:inherit}
+button{padding:12px 20px;font-size:16px;background:#3A0F1A;color:#fff;border:0;cursor:pointer;margin:8px 8px 8px 0}
+textarea{min-height:150px}#out{font-family:monospace;font-size:13px;height:170px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.box{background:#F3EAD5;padding:12px 14px;margin:14px 0}.err{color:#a00}</style></head><body>
+<h1>Update rates</h1>
+<ol><li>Paste the market WhatsApp message below.</li><li>Check the numbers it found.</li><li>Press <b>Make rates.json</b>, copy the text, and paste it into <code>rates.json</code> on GitHub (open the file, pencil icon, select all, paste, Commit).</li></ol>
+<label for="msg">Paste the WhatsApp message here</label>
+<textarea id="msg" placeholder="THE NELLORE&#10;G.S.A&#10;DATE 21-12-26&#10;GOLD RATE&#10;1285000&#10;UP =0&#10;DOWN =500&#10;STEADY"></textarea>
+<div class="grid"><div><label for="div">The message rate is per</label><select id="div"><option value="100" selected>100 grams</option><option value="10">10 grams</option><option value="1">1 gram</option></select></div>
+<div><label for="kt">The message rate is for</label><select id="kt"><option value="24" selected>24K gold</option><option value="22">22K gold</option></select></div></div>
+<div class="box"><b>What I found (you can correct any box):</b>
+<div class="grid"><div><label for="mk">Market</label><input id="mk"></div><div><label for="dt">Date (YYYY-MM-DD)</label><input id="dt"></div><div><label for="g24">24K per gram (₹)</label><input id="g24" type="number" inputmode="numeric"></div>
+<div><label for="ch">Change today per gram (₹, minus = down)</label><input id="ch" type="number" inputmode="numeric"></div><div><label for="md">Market mood</label><input id="md"></div></div>
+<p id="st"></p></div>
+<p>Gold 22K is worked out by the website: 24K × 22 ÷ 24.</p>
+<button id="go" type="button">Make rates.json</button><button id="cp" type="button">Copy</button>
+<textarea id="out" aria-label="rates.json text" readonly></textarea>
+<script>
+function $(i){return document.getElementById(i)}
+function title(s){return s.toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase()})}
+function parseMsg(text){
+  var r={},lines=text.split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean);
+  var tn=/(nellore|vellore|chennai|madras|tirupati|tirupathi|chittoor|kadapa|bangalore|bengaluru|hyderabad|coimbatore|madurai)/i.exec(text);
+  if(tn)r.market=title(tn[1]);
+  else if(lines.length){var m0=lines[0].replace(/^the\s+/i,'').trim();if(/^[A-Za-z ]{3,25}$/.test(m0)&&!/gold|rate|date/i.test(m0))r.market=title(m0)}
+  var d=/(\d{1,2})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{2,4})/.exec(text);
+  if(d){var y=+d[3];if(y<100)y+=2000;r.date=y+'-'+('0'+d[2]).slice(-2)+'-'+('0'+d[1]).slice(-2)}
+  var g=/gold\s*rate[\s:=-]*([\d,]{4,})/i.exec(text);if(g)r.rate=parseFloat(g[1].replace(/,/g,''));
+  else{var nums=text.replace(/\d{1,2}\s*[-\/.]\s*\d{1,2}\s*[-\/.]\s*\d{2,4}/,' ').match(/\d[\d,]{3,}/g);if(nums)r.rate=parseFloat(nums[0].replace(/,/g,''))}
+  var u=/\bup\s*=?\s*(\d+)/i.exec(text),dn=/\bdown\s*=?\s*(\d+)/i.exec(text);
+  r.up=u?+u[1]:0;r.down=dn?+dn[1]:0;
+  var last=lines[lines.length-1]||'';
+  if(/^[A-Za-z ]{3,15}$/.test(last)&&!/gold|rate|date|up|down/i.test(last))r.mood=/^stud?y$|^steady$/i.test(last)?'Steady':title(last);
+  return r;
+}
+function fill(){
+  var r=parseMsg($('msg').value),dv=+$('div').value,kt=+$('kt').value,st=$('st');st.className='';
+  if(r.market)$('mk').value=r.market;if(r.date)$('dt').value=r.date;if(r.mood)$('md').value=r.mood;
+  if(r.rate){var pg=r.rate/dv;if(kt===22)pg=pg*24/22;$('g24').value=Math.round(pg);
+    $('ch').value=Math.round((r.up-r.down)/dv*10)/10;
+    st.textContent='Message rate '+r.rate+' ÷ '+dv+' = ₹ '+Math.round(r.rate/dv)+' per gram'+(kt===22?' (22K, converted to 24K)':'')+'. Please check this looks right.'}
+  else if($('msg').value.trim()){st.className='err';st.textContent='Could not find the gold rate number. Type it in the boxes.'}
+}
+['msg','div','kt'].forEach(function(i){$(i).addEventListener('input',fill);$(i).addEventListener('change',fill)});
+$('go').onclick=function(){
+  var g=parseFloat($('g24').value);if(!(g>0)){$('out').value='Please fill the 24K rate first.';return}
+  var o={updated:$('dt').value.trim()||null,market:$('mk').value.trim()||null,g24:g,change:parseFloat($('ch').value)||0,mood:$('md').value.trim()||null};
+  $('out').value=JSON.stringify(o,null,1)};
+$('cp').onclick=function(){var o=$('out');o.removeAttribute('readonly');o.select();document.execCommand('copy');o.setAttribute('readonly','')};
+</script></body></html>
