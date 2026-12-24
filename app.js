@@ -110,6 +110,8 @@ function initHistory(d){
 
 load('rates.json').then(initRates).catch(function(){renderBanner({});$('#upd').textContent=S.none;$('#cards').appendChild(el('div','card')).appendChild(el('span','v na',S.call))});
 load('history.json').then(initHistory).catch(function(){var c=$('#chart');if(c)c.parentNode.appendChild(el('p','src','…'))});
-/* visitor count (GoatCounter public counter; hidden if unavailable) */
-try{fetch('https://chiru-sadana.goatcounter.com/counter/TOTAL.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var n=parseInt(String(d.count).replace(/\D/g,''),10);if(isNaN(n))return;$('#vcn').textContent=n.toLocaleString('en-IN');$('#vc').hidden=false}).catch(function(){})}catch(e){}
+/* visitor count: sum of the per-page GoatCounter counters (hidden until > 0) */
+try{(function(){var dir=location.pathname.replace(/[^\/]*$/,'');var base='https://chiru-sadana.goatcounter.com/counter/';
+function get(p){return fetch(base+encodeURIComponent(p)+'.json').then(function(r){return r.ok?r.json():{count:'0'}}).then(function(d){var n=parseInt(String(d.count).replace(/\D/g,''),10);return isNaN(n)?0:n}).catch(function(){return 0})}
+Promise.all([get(dir+'index.html'),get(dir),get(dir+'te.html')]).then(function(v){var n=Math.max(v[0],v[1])+v[2];if(n<1)return;$('#vcn').textContent=n.toLocaleString('en-IN');$('#vc').hidden=false})})()}catch(e){}
 })();
