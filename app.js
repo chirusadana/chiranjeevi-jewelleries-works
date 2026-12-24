@@ -110,4 +110,6 @@ function initHistory(d){
 
 load('rates.json').then(initRates).catch(function(){renderBanner({});$('#upd').textContent=S.none;$('#cards').appendChild(el('div','card')).appendChild(el('span','v na',S.call))});
 load('history.json').then(initHistory).catch(function(){var c=$('#chart');if(c)c.parentNode.appendChild(el('p','src','…'))});
+/* visitor count (GoatCounter public counter; hidden if unavailable) */
+try{fetch('https://chiru-sadana.goatcounter.com/counter/TOTAL.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var n=parseInt(String(d.count).replace(/\D/g,''),10);if(isNaN(n))return;$('#vcn').textContent=n.toLocaleString('en-IN');$('#vc').hidden=false}).catch(function(){})}catch(e){}
 })();
