@@ -28,7 +28,7 @@ html[lang=te] h2{font-size:36px}
 /* header */
 header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 56px;border-bottom:1px solid var(--line)}
 .logo{display:flex;flex-direction:column;line-height:1.05}
-.logo b{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;color:var(--wine)}
+.logo b{font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;color:var(--wine)}
 html[lang=te] .logo b{font-family:'Noto Serif Telugu',serif}
 .logo span{font-size:11px;letter-spacing:.28em;color:var(--gold-d);font-weight:600}
 html[lang=te] .logo span{letter-spacing:0;font-size:14px}
